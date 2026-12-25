@@ -12,8 +12,8 @@ html {
 }
 
 body {
-  margin-bottom: 30px;
-  background:tan;
+  margin-bottom: 20px;
+  background:#F9E6C0;
   color: black;
 }
 .primary-content {
@@ -66,6 +66,7 @@ body {
 .card-body{
   max-height: 400px;
   overflow-y: hidden;
+  color: #051b11;
 }
 .tile-grid {
   width: 80%;
