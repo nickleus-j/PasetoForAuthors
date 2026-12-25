@@ -26,9 +26,8 @@
                     post.AuthorName,
                     "Index",       
                     "Author",  
-                    new {   
-                        penName = post.AuthorName
-                    },new {@class="btn btn-info"}
+                    new {   penName = post.AuthorName},
+                    new {@class="btn btn-info"}
                 )
                 <article id="penNameSection" class="mt-3">
                     @Html.Raw(MarkdownService.MarkdownToHtml(post.RawContent))

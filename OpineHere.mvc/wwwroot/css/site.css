@@ -13,6 +13,8 @@ html {
 
 body {
   margin-bottom: 30px;
+  background:tan;
+  color: black;
 }
 .primary-content {
   margin: 10% 5%;
@@ -59,6 +61,7 @@ body {
 .cards-row {
   display: flex;
   flex-wrap: wrap;
+  color: #0a3622;
 }
 .card-body{
   max-height: 400px;
