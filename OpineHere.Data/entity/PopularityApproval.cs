@@ -15,7 +15,7 @@ public class PopularityApproval
     public bool inUse { get; set; }
     [StringLength(40)]
     [Required]
-    [DisplayName("PostId")]
+    [DisplayName("Post ID")]
     public Guid PostId{ get; set; }
     [StringLength(40)]
     [Required]

@@ -17,9 +17,14 @@ public class AuthorController : Controller
         var posts = await UnitOfWork.MarkdownPostRepo.GetPostsWithPenName(penName);
         return View(MarkdownPostMapper.ToDto(posts));
     }
-    public async Task<IActionResult> Profile(string authorId)
+    public async Task<IActionResult> ViewProfile(string authorId)
     {
         var author = await UnitOfWork.AuthorProfileRepo.GetProfileAsync(authorId);
-        return PartialView(AuthorProfileMapper.ToDto(author));
+        return View(AuthorProfileMapper.ToDto(author));
+    }
+    public async Task<IActionResult> Profile()
+    {
+        string authorId = HttpContext.Items["UserId"].ToString();
+        return ViewProfile(authorId).Result;
     }
 }

@@ -9,4 +9,5 @@ public interface IDataUnitOfWork
     Task<int> CompleteAsync();
     IMarkdownPostRepo MarkdownPostRepo { get; }
     IAuthorProfileRepo AuthorProfileRepo { get; }
+    IPopularityApprovalRepo PopularityApprovalRepo { get; }
 }

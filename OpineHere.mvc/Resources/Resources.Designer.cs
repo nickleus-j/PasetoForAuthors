@@ -182,5 +182,11 @@ namespace OpineHere.mvc.Resources {
                 return ResourceManager.GetString("CheckSpamFolder", resourceCulture);
             }
         }
+        
+        internal static string ScoreLabel {
+            get {
+                return ResourceManager.GetString("ScoreLabel", resourceCulture);
+            }
+        }
     }
 }

@@ -1,3 +1,4 @@
+@using OpineHere.mvc.Resources
 @using OpineHere.mvc.Service;
 @model MarkdownPostDto
 
@@ -20,6 +21,10 @@
         <sub class="local-datetime" data-utc="@Model.PostDate.ToString("o")">
             @Model.PostDate.ToString("g")
         </sub>
+    </div>
+    <div class="col-sm-2">
+        <h3>@Resources.ScoreLabel</h3>
+        <h4>[ @Model.Score ]</h4>
     </div>
 </div>
 

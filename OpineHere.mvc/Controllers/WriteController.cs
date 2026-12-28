@@ -17,7 +17,8 @@ public class WriteController : Controller
     public async Task<IActionResult> leer(string id)
     {
         MarkedDownPostService markedDownPostService = new MarkedDownPostService(UnitOfWork);
-        return View(await markedDownPostService.GetPostAsync(id));
+        var post = await markedDownPostService.GetPostAsync(id);
+        return View(post);
     }
     public IActionResult preview(string markdownString)
     {

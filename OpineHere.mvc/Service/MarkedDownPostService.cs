@@ -17,6 +17,9 @@ public class MarkedDownPostService
     {
         Guid guid = Guid.Parse(id);
         var post= await unitOfWork.MarkdownPostRepo.SingleAsync(p => p.Id == guid);
-        return MarkdownPostMapper.ToDto(post);
+        var dto= MarkdownPostMapper.ToDto(post);
+        dto.Score = await unitOfWork.PopularityApprovalRepo.GetApprovalScore(guid);
+        return dto;
     }
+
 }

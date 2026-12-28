@@ -87,4 +87,7 @@
     <data name="CheckSpamFolder" xml:space="preserve">
         <value>Please check your inbox and spam folder.</value>
     </data>
+    <data name="ScoreLabel" xml:space="preserve">
+        <value>Score</value>
+    </data>
 </root>

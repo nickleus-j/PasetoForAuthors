@@ -21,4 +21,5 @@ public class MarkdownPostDto
     public DateTimeOffset PostDate { get; set; } = DateTimeOffset.UtcNow;
 
     public DateTimeOffset LastUpdate { get; set; } = DateTimeOffset.UtcNow;
+    public int Score { get; set; } = 0;
 }

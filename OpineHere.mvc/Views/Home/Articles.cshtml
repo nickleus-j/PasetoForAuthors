@@ -6,7 +6,9 @@
 {
     <div class="card mb-4 bg-light col-md-6 col-lg-4">
         <div class="card-header">
-            <a class="form-label fw-bold mb-3" asp-action="leer" asp-controller="Write" asp-route-id="@post.Id">@post.Title</a>
+            <h2>
+                <a class="form-label fw-bold mb-3" asp-action="leer" asp-controller="Write" asp-route-id="@post.Id">@post.Title</a>
+            </h2>
         </div>
         <div class="card-body">
             @Html.ActionLink(
