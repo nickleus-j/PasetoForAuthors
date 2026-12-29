@@ -13,10 +13,8 @@ public class PopularityApprovalRepoTest: IDisposable
     private readonly OpineContext _context;
     private readonly PopularityApprovalRepo _repo;
 
-    // xUnit creates a new instance of the class for every test
     public PopularityApprovalRepoTest()
     {
-        // A unique database name keeps each test isolated
         var options = new DbContextOptionsBuilder<OpineContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options;
@@ -27,7 +25,6 @@ public class PopularityApprovalRepoTest: IDisposable
 
     public void Dispose() => _context.Dispose();
 
-    // UserId is required; each vote gets its own user
     private static PopularityApproval Vote(Guid postId, bool approved, bool inUse = true) =>
         new()
         {

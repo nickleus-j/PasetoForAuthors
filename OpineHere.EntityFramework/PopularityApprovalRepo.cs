@@ -32,4 +32,37 @@ public class PopularityApprovalRepo:EfRepository<PopularityApproval>,IPopularity
         score-=votes.Count(a=>!a.IsApproved);
         return score;
     }
+
+    public async Task Vote(Guid postId, string userId,bool approved)
+    {
+        var existing= await context.PopularityApproval
+            .SingleOrDefaultAsync(a => a.PostId == postId && a.UserId == userId);
+        if (existing != null)
+        {
+            existing.IsApproved = approved;
+            existing.inUse = true;
+        }
+        else
+        {
+            PopularityApproval vote = new PopularityApproval(){PostId = postId, UserId = userId, IsApproved = approved, inUse = true};
+            context.PopularityApproval.Add(vote);
+        }
+        await context.SaveChangesAsync();
+    }
+
+    public async Task Unvote(Guid postId, string userId)
+    {
+        var existing= await context.PopularityApproval
+            .SingleOrDefaultAsync(a => a.PostId == postId && a.UserId == userId);
+        if (existing == null) throw  new InvalidOperationException("Approval/Disapproval was not found");
+        existing.inUse = false;
+        await context.SaveChangesAsync();
+    }
+
+    public async Task<bool> HasUserVoted(Guid postId, string userId)
+    {
+        bool existing= await context.PopularityApproval
+            .AnyAsync(a => a.PostId == postId && a.UserId == userId && a.inUse);
+        return existing;
+    }
 }

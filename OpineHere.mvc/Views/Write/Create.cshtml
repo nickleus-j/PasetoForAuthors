@@ -60,20 +60,6 @@
 {
     <script src="../js/WebCaller.js"></script>
     <script>
-        async function loadContent() {
-            try {
-                const content = document.querySelector("#RawContent").value;
-                const response = await fetch('/Write/preview/?markdownString='+content);
-
-                if (response.ok) {
-                    const htmlString = await response.text();
-                    const targetElement = document.getElementById('preview-panel');
-                    targetElement.innerHTML=htmlString;
-                }
-            } catch (error) {
-                console.error('Error fetching HTML:', error);
-            }
-        }
         async function preview(){
             try {
                 let wCaller=new WebCaller();

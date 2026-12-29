@@ -109,7 +109,10 @@ body {
   z-index: 1; /* Spreads the clickable area over the whole div */
   cursor: pointer
 }
-
+#preview-panel{
+  background: #fafcfb;
+  padding: 14px;
+}
 @media (min-width: 768px) {
   html {
     font-size: 16px;

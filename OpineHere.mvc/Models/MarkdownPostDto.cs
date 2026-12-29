@@ -22,4 +22,5 @@ public class MarkdownPostDto
 
     public DateTimeOffset LastUpdate { get; set; } = DateTimeOffset.UtcNow;
     public int Score { get; set; } = 0;
+    public bool hasUserVoted { get; set; } = false;
 }

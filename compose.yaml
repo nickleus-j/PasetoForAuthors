@@ -18,7 +18,7 @@ services:
       # Ensures your data isn't deleted when the container stops
       - mysql_data:/var/lib/mysql
     healthcheck:
-      # Official MySQL healthcheck
+      # Official MySQL health check
       test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
       interval: 10s
       timeout: 5s

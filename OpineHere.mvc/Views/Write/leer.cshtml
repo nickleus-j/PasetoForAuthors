@@ -25,6 +25,7 @@
     <div class="col-sm-2">
         <h3>@Resources.ScoreLabel</h3>
         <h4>[ @Model.Score ]</h4>
+        <a class="btn-info" onclick="Approve()">Up</a>
     </div>
 </div>
 
@@ -34,6 +35,7 @@
     </div>
 </div>
 @section Scripts{
+    <script src="../../js/WebCaller.js"></script>
     <script>
         document.querySelectorAll('.local-datetime').forEach(el => {
             const utcStr = el.getAttribute('data-utc');
@@ -45,5 +47,16 @@
                 });
             }
         });
+        async function Approve(){
+            try {
+                let wCaller=new WebCaller();
+                //const content = document.querySelector("#RawContent").value;
+                await wCaller.post('/PopularityApproval/Approve?postId=@Model.Id&approved=true',{}).then( function (result) {
+                    document.innerHTML=result;
+                });
+            } catch (error) {
+                console.error('Error fetching HTML:', error);
+            }
+        }
     </script>
 }
