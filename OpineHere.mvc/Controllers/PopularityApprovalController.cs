@@ -13,15 +13,16 @@ public class PopularityApprovalController : Controller
     }
     [PasetoAuthorize]
     [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Approve(Guid postId,bool approved=true)
+    //[ValidateAntiForgeryToken]
+    public async Task<IActionResult> Approve([FromQuery]Guid postId,[FromQuery]bool approved=true)
     {
         var UserId = HttpContext.Items["UserId"].ToString();
         if (ModelState.IsValid && UserId != null)
         {
             await UnitOfWork.PopularityApprovalRepo.Vote(postId, UserId,approved);
             await UnitOfWork.CompleteAsync();
-            return RedirectToAction("leer", "Write",postId.ToString());
+            //return RedirectToAction("leer", "Write",new { id = postId.ToString() });
+            return Json(new { redirectUrl = Url.Action("leer", "Write",new { id = postId.ToString() }) });
         }
         return BadRequest(ModelState);
     }

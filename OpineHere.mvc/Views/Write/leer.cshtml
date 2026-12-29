@@ -52,7 +52,8 @@
                 let wCaller=new WebCaller();
                 //const content = document.querySelector("#RawContent").value;
                 await wCaller.post('/PopularityApproval/Approve?postId=@Model.Id&approved=true',{}).then( function (result) {
-                    document.innerHTML=result;
+                    //document.innerHTML=result;
+                    window.location.href = result.redirectUrl;
                 });
             } catch (error) {
                 console.error('Error fetching HTML:', error);
