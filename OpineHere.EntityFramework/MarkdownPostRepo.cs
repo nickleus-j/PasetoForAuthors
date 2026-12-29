@@ -38,7 +38,24 @@ public class MarkdownPostRepo:EfRepository<MarkdownPost>,IMarkdownPostRepo
             .Skip((page - 1) * pageSize)
             .Take(pageSize).ToListAsync();
     }
-
+    public async Task<IList<MarkdownPost>> GetPostsByScore(int page, int pageSize = 10)
+    {
+        var posts = await context.MarkdownPost
+            .Select(mp => new
+            {
+                Post = mp,
+                Score =
+                    context.PopularityApproval.Count(a => a.PostId == mp.Id && a.inUse && a.IsApproved)
+                    - context.PopularityApproval.Count(a => a.PostId == mp.Id && a.inUse && !a.IsApproved)
+            })
+            .OrderByDescending(x => x.Score)
+            .ThenBy(x => x.Post.LastUpdate)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(m => m.Post)
+            .ToListAsync();
+        return posts;
+    }
     public async Task<bool> HasMorePost(int page, int pageSize)
     {
         var posts = await GetFromPageAsync(page, pageSize, "LastUpdate","desc");

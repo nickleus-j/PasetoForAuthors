@@ -19,6 +19,11 @@ public class HomeController : Controller
         var posts = await UnitOfWork.MarkdownPostRepo.GetFromPageAsync(1, 10, "LastUpdate","desc");
         return View(MarkdownPostMapper.ToDto(posts.ToList()));
     }
+    public async Task<IActionResult> PopularPosts(int page=1, int pageSize = 100)
+    {
+        var posts = await UnitOfWork.MarkdownPostRepo.GetPostsByScore(page, pageSize);
+        return View("Index",MarkdownPostMapper.ToDto(posts.ToList()));
+    }
     public async Task<IActionResult> Articles(int page, int pageSize)
     {
         var posts = await UnitOfWork.MarkdownPostRepo.GetFromPageAsync(page, pageSize, "LastUpdate","desc");
