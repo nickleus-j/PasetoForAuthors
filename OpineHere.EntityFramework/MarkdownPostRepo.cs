@@ -49,7 +49,7 @@ public class MarkdownPostRepo:EfRepository<MarkdownPost>,IMarkdownPostRepo
                     - context.PopularityApproval.Count(a => a.PostId == mp.Id && a.inUse && !a.IsApproved)
             })
             .OrderByDescending(x => x.Score)
-            .ThenBy(x => x.Post.LastUpdate)
+            .ThenByDescending(x => x.Post.LastUpdate)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(m => m.Post)
