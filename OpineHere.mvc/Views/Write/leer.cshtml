@@ -22,10 +22,13 @@
             @Model.PostDate.ToString("g")
         </sub>
     </div>
-    <div class="col-sm-2">
+    <div class="col-sm-2 score-panel">
         <h3>@Resources.ScoreLabel</h3>
+        
+        <a class="btn-info" href="#content" onclick="Approve(1)">▲</a>
         <h4>[ @Model.Score ]</h4>
-        <a class="btn-info" onclick="Approve()">Up</a>
+        <a class="btn-info" href="#content" onclick="Approve(0)">▼</a>
+        
     </div>
 </div>
 
@@ -47,17 +50,36 @@
                 });
             }
         });
-        async function Approve(){
+        async function Approve(isApproved){
             try {
                 let wCaller=new WebCaller();
-                //const content = document.querySelector("#RawContent").value;
-                await wCaller.post('/PopularityApproval/Approve?postId=@Model.Id&approved=true',{}).then( function (result) {
-                    //document.innerHTML=result;
+                let approvalString= isApproved===1?"true":"false";
+                await wCaller.post('/PopularityApproval/Approve?postId=@Model.Id&approved='+approvalString,{}).then( function (result) {
                     window.location.href = result.redirectUrl;
                 });
             } catch (error) {
                 console.error('Error fetching HTML:', error);
             }
         }
+        async function loadVotes(){
+            try {
+                let wCaller=new WebCaller();
+                await wCaller.get('/PopularityApproval/HasVoted?postId=@Model.Id').then( function (result) {
+                    if(result.voted===true){
+                        let voteButtons=document.querySelectorAll('.score-panel a');
+                        for(let i=0;i<voteButtons.length;i++){
+                            voteButtons[i].setAttribute('disabled','');
+                            voteButtons[i].classList.add('disabled');
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error fetching HTML:', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadVotes();
+        });
     </script>
 }

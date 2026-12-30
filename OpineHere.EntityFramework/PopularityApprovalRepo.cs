@@ -61,8 +61,15 @@ public class PopularityApprovalRepo:EfRepository<PopularityApproval>,IPopularity
 
     public async Task<bool> HasUserVoted(Guid postId, string userId)
     {
-        bool existing= await context.PopularityApproval
-            .AnyAsync(a => a.PostId == postId && a.UserId == userId && a.inUse);
-        return existing;
+        try
+        {
+            bool existing= await context.PopularityApproval
+                .AnyAsync(a => a.PostId == postId && a.UserId == userId && a.inUse);
+            return existing;
+        }
+        catch
+        {
+            return false;
+        }
     }
 }
