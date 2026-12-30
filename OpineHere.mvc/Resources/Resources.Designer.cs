@@ -188,5 +188,11 @@ namespace OpineHere.mvc.Resources {
                 return ResourceManager.GetString("ScoreLabel", resourceCulture);
             }
         }
+        
+        internal static string DefaultTagline {
+            get {
+                return ResourceManager.GetString("DefaultTagline", resourceCulture);
+            }
+        }
     }
 }

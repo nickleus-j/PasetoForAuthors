@@ -4,6 +4,7 @@ using OpineHere.Data;
 using OpineHere.Data.entity;
 using OpineHere.mvc.Mapping;
 using OpineHere.mvc.Models;
+using OpineHere.mvc.Service;
 
 namespace OpineHere.mvc.Controllers;
 
@@ -17,17 +18,28 @@ public class HomeController : Controller
     public async Task<IActionResult> Index()
     {
         var posts = await UnitOfWork.MarkdownPostRepo.GetFromPageAsync(1, 10, "LastUpdate","desc");
-        return View(MarkdownPostMapper.ToDto(posts.ToList()));
+        return View(posts.ToList().ToDto());
     }
-    public async Task<IActionResult> PopularPosts(int page=1, int pageSize = 100)
+    public async Task<IActionResult> ArticlesByPopularity(int page=1, int pageSize = 10)
+    {
+        MarkedDownPostService markedDownPostService = new MarkedDownPostService(UnitOfWork);
+        return View(await markedDownPostService.GetPostsAsync(page, pageSize));
+    }
+    /// <summary>
+    /// Get partial page of articles sorted by popularity
+    /// </summary>
+    /// <param name="page"></param>
+    /// <param name="pageSize"></param>
+    /// <returns></returns>
+    public async Task<IActionResult> PopPage(int page=1, int pageSize = 100)
     {
         var posts = await UnitOfWork.MarkdownPostRepo.GetPostsByScore(page, pageSize);
-        return View("Index",MarkdownPostMapper.ToDto(posts.ToList()));
+        return PartialView("Articles",posts.ToList().ToDto());
     }
     public async Task<IActionResult> Articles(int page, int pageSize)
     {
         var posts = await UnitOfWork.MarkdownPostRepo.GetFromPageAsync(page, pageSize, "LastUpdate","desc");
-        return PartialView(MarkdownPostMapper.ToDto(posts.ToList()));
+        return PartialView(posts.ToList().ToDto());
     }
 
     public IActionResult Privacy()

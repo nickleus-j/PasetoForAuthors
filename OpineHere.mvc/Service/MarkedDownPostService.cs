@@ -17,8 +17,19 @@ public class MarkedDownPostService
     {
         Guid guid = Guid.Parse(id);
         var post= await unitOfWork.MarkdownPostRepo.SingleAsync(p => p.Id == guid);
-        var dto= MarkdownPostMapper.ToDto(post);
+        var dto= post.ToDto();
         dto.Score = await unitOfWork.PopularityApprovalRepo.GetApprovalScore(guid);
+        return dto;
+    }
+
+    public async Task<IEnumerable<MarkdownPostDto>> GetPostsAsync(int page=1, int pageSize = 10)
+    {
+        var posts = await unitOfWork.MarkdownPostRepo.GetPostsByScore(page, pageSize);
+        var dto= posts.ToDto();
+        foreach (var post in dto)
+        {
+            post.Score=await unitOfWork.PopularityApprovalRepo.GetApprovalScore(post.Id);
+        }
         return dto;
     }
 

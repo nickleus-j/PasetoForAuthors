@@ -90,4 +90,7 @@
     <data name="ScoreLabel" xml:space="preserve">
         <value>Score</value>
     </data>
+    <data name="DefaultTagline" xml:space="preserve">
+        <value>View articles authored by people</value>
+    </data>
 </root>

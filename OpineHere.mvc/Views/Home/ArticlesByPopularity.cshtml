@@ -1,0 +1,80 @@
+@using OpineHere.mvc.Resources
+@using OpineHere.mvc.Service
+@model IEnumerable<OpineHere.mvc.Models.MarkdownPostDto>
+@{
+    ViewData["Title"] = Resources.Bulletin;
+}
+<header>
+    <h1 class="display-4">@ViewData["Title"]</h1>
+    <div class="meta-bar">
+        <span>@Resources.DefaultTagline</span>
+        <span id="current-date">@DateTime.UtcNow.ToShortDateString()</span>
+        <span>Meaningless count: 0</span>
+    </div>
+</header>
+@foreach (var post in Model)
+{
+    <div class="cards-row">
+        <div class="card col-2">
+            <div class="card-body">
+                <h2>[@post.Score]</h2>
+            </div>
+        </div>
+        <div class="card mb-6 bg-light col-md-6 col-lg-6 col-sm-10">
+            <div class="card-header">
+                <h2>
+                    <a class="form-label fw-bold mb-3" asp-action="leer" asp-controller="Write" asp-route-id="@post.Id">@post.Title</a>
+                </h2>
+            </div>
+            <div class="card-body">
+                @Html.ActionLink(
+                    post.AuthorName,
+                    "Index",
+                    "Author",
+                    new { penName = post.AuthorName },
+                    new { @class = "btn btn-info" }
+                )
+                <article id="penNameSection" class="mt-3">
+                    @Html.Raw(MarkdownService.MarkdownToHtml(post.RawContent))
+                </article>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts
+{
+    <script src="../js/WebCaller.js"></script>
+    <script>
+        function updateStats(currentPage) {
+            let pageNumberElem=document.querySelector(".page-number");
+            let articleCountElem=document.querySelector(".article-count");
+            let cards=document.querySelectorAll(".card");
+            pageNumberElem.innerText=(currentPage).toString();
+            articleCountElem.innerText=(cards.length).toString();
+        }
+        async function loadNextArticles(pageNumber,size) {
+            try {
+                const response = await fetch(`/Home/Articles/?page=${pageNumber}&pageSize=${size}`);
+
+                if (!response.ok) throw new Error('Failed to fetch data');
+
+                const targetElement = document.querySelector(".cards-row");
+                const html = await response.text();
+                targetElement.insertAdjacentHTML('beforeend',html);
+                updateStats(pageNumber);
+                let cards=document.querySelectorAll(".card");
+                if((pageNumber)*size === cards.length){
+                    setTimeout(() => {loadNextArticles(pageNumber+1,10)}, 500);
+                }
+            } catch (error) {
+                
+            }
+        }
+        let articleCount=@Model.Count();
+        if(articleCount>=10){
+            //setTimeout(() => {loadNextArticles(2,10)}, 300);
+        }
+        
+    </script>
+}
