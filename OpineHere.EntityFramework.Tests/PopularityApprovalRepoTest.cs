@@ -42,8 +42,7 @@ public class PopularityApprovalRepoTest: IDisposable
     }
 // AsNoTracking reads what was actually saved, not the tracked instances,
     // so these assertions fail if the repo forgets to call SaveChangesAsync.
-    private Task<List<PopularityApproval>> SavedVotesAsync() =>
-        _context.PopularityApproval.AsNoTracking().ToListAsync();
+    private Task<List<PopularityApproval>> SavedVotesAsync() => _context.PopularityApproval.AsNoTracking().ToListAsync();
 
     [Fact]
     public async Task GetApproval_ReturnsOnlyActiveVotesForThePost()
@@ -127,8 +126,7 @@ public class PopularityApprovalRepoTest: IDisposable
 
         Assert.Equal(1, score);
     }
-     // ---------- Vote ----------
-
+    
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
@@ -183,8 +181,6 @@ public class PopularityApprovalRepoTest: IDisposable
         Assert.True(Assert.Single(saved, v => v.PostId == otherPost.PostId).IsApproved);
     }
 
-    // ---------- Unvote ----------
-
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
@@ -229,8 +225,6 @@ public class PopularityApprovalRepoTest: IDisposable
         Assert.All(await SavedVotesAsync(), v => Assert.True(v.inUse));
     }
 
-    // ---------- HasUserVoted ----------
-
     [Theory]
     [InlineData(true, true, true)]
     [InlineData(false, true, true)]
@@ -261,7 +255,7 @@ public class PopularityApprovalRepoTest: IDisposable
     [Fact]
     public async Task HasUserVoted_QueryFails_ReturnsFalse()
     {
-        _context.Dispose(); // forces the query to throw
+        _context.Dispose();
 
         Assert.False(await _repo.HasUserVoted(Guid.NewGuid(), "user"));
     }

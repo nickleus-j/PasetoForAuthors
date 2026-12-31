@@ -33,8 +33,9 @@ public class HomeController : Controller
     /// <returns></returns>
     public async Task<IActionResult> PopPage(int page=1, int pageSize = 100)
     {
-        var posts = await UnitOfWork.MarkdownPostRepo.GetPostsByScore(page, pageSize);
-        return PartialView("Articles",posts.ToList().ToDto());
+        MarkedDownPostService markedDownPostService = new MarkedDownPostService(UnitOfWork);
+        var posts = await markedDownPostService.GetPostsAsync(page, pageSize);
+        return PartialView(posts);
     }
     public async Task<IActionResult> Articles(int page, int pageSize)
     {

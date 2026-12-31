@@ -25,9 +25,9 @@
     <div class="col-sm-2 score-panel">
         <h3>@Resources.ScoreLabel</h3>
         
-        <a class="btn-info" href="#content" onclick="Approve(1)">▲</a>
+        <a class="btn btn-info" href="#content" onclick="Approve(1)">▲</a>
         <h4>[ @Model.Score ]</h4>
-        <a class="btn-info" href="#content" onclick="Approve(0)">▼</a>
+        <a class="btn btn-secondary" href="#content" onclick="Approve(0)">▼</a>
         
     </div>
 </div>
@@ -77,9 +77,11 @@
                 console.error('Error fetching HTML:', error);
             }
         }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            loadVotes();
-        });
+        if(document.querySelectorAll('#greeting').length>0){//Not Logged In.
+            document.addEventListener('DOMContentLoaded', () => {
+                loadVotes();
+            });
+        }
+        
     </script>
 }

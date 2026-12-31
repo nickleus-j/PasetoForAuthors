@@ -68,7 +68,7 @@
                 const html = await response.text();
                 targetElement.insertAdjacentHTML('beforeend',html);
                 updateStats(pageNumber);
-                let cards=document.querySelectorAll(".card");
+                let cards=document.querySelectorAll(".cards-row");
                 if((pageNumber)*size === cards.length){
                     setTimeout(() => {loadNextArticles(pageNumber+1,10)}, 500);
                 }
