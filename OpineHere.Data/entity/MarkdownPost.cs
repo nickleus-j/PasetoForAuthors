@@ -30,6 +30,7 @@ public class MarkdownPost
     [DisplayName("Pen Name")]
     public string? PenName { get; set; }
 
+    [DisplayName("Publish Date")]
     public DateTimeOffset PostDate { get; set; } = DateTimeOffset.UtcNow;
 
     public DateTimeOffset LastUpdate { get; set; } = DateTimeOffset.UtcNow;

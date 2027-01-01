@@ -217,7 +217,16 @@ namespace OpineHere.mvc.Migrations
                         onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
-
+            migrationBuilder.Sql(@"
+            CREATE OR REPLACE VIEW vw_PostPopularity AS
+            SELECT
+                p.Id AS PostId, p.Title, p.Content, p.UserId AS AuthorUserId,
+                p.PenName, p.PostDate, p.LastUpdate,
+                COUNT(CASE WHEN a.IsApproved = 1 THEN 1 END) AS ApprovalCount,
+                COUNT(CASE WHEN a.IsApproved = 0 THEN 1 END) AS DisapprovalCount
+            FROM MarkdownPost p
+            LEFT JOIN PopularityApproval a ON a.PostId = p.Id AND a.inUse = 1
+            GROUP BY p.Id;");
             migrationBuilder.InsertData(
                 table: "AspNetRoles",
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
@@ -274,35 +283,26 @@ namespace OpineHere.mvc.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "AspNetRoleClaims");
+            migrationBuilder.DropTable(name: "AspNetRoleClaims");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUserClaims");
+            migrationBuilder.DropTable(name: "AspNetUserClaims");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUserLogins");
+            migrationBuilder.DropTable(name: "AspNetUserLogins");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUserRoles");
+            migrationBuilder.DropTable(name: "AspNetUserRoles");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUserTokens");
+            migrationBuilder.DropTable(name: "AspNetUserTokens");
 
-            migrationBuilder.DropTable(
-                name: "AuthorProfile");
+            migrationBuilder.DropTable(name: "AuthorProfile");
 
-            migrationBuilder.DropTable(
-                name: "MarkdownPost");
+            migrationBuilder.DropTable(name: "MarkdownPost");
 
-            migrationBuilder.DropTable(
-                name: "PopularityApproval");
+            migrationBuilder.DropTable(name: "PopularityApproval");
 
-            migrationBuilder.DropTable(
-                name: "AspNetRoles");
+            migrationBuilder.DropTable(name: "AspNetRoles");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUsers");
+            migrationBuilder.DropTable(name: "AspNetUsers");
+            migrationBuilder.Sql("DROP VIEW IF EXISTS vw_PostPopularity;");
         }
     }
 }
